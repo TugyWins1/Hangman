@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap');
 
+html {
+  font-size: clamp(12px, 2.5vw, 20px);
+}
+
 body {
   margin: 0;
   background-color: #f4f4f4;
@@ -7,78 +11,83 @@ body {
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  overflow: hidden;
+  overflow-x: hidden;
   font-family: "Pixelify Sans", sans-serif;
   font-optical-sizing: auto;
   color: #333;
 }
 
+/* Main screen container */
 .screen {
   background-color: #fff;
   border: 5px solid #999;
   border-radius: 25px;
-  width: 90vw;
-  height: 60vh;
+  width: 95vw;
+  height: 55vh;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
+  padding: 10px;
 }
-.gallows{
+
+/* Gallows & Man image */
+.gallows,
+.man,
+.deadman {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  width: 80vw;
+  height: 80vw;
+  max-width: 400px;
+  max-height: 400px;
+}
+
+.gallows {
   background-image: url(./images/other/gallows.png);
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  width: 500px;
-  height: 500px;
-
-
 }
-.man{
+
+.man {
   background-image: url(./images/man/man.png);
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  width: 500px;
-  height: 500px;
-
 }
 
-.deadman{
+.deadman {
   background-image: url(./images/man/deadman.png);
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  width: 500px;
-  height: 500px;
-
 }
-.word{
 
+/* Word display */
+.word {
   width: 100%;
-  height: 100px;
-  font-size: 150px;
+  font-size: 8vw;
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-wrap: wrap;
+  text-align: center;
   user-select: none;
-
-
+  margin-top: 10px;
 }
+
+/* Health bar */
 .healthBar {
-  width: 90vw;
-  height: 10vh;
+  width: 95vw;
+  min-height: 10vh;
   display: flex;
-  flex-direction: row;
-  justify-content: space-around;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
+  gap: 10px;
   padding-top: 10px;
 }
 
+/* Full heart */
 .hFull {
-  width: 300px;
-  height: 300px;
+  width: 20vw;
+  height: 20vw;
+  max-width: 100px;
+  max-height: 100px;
   background-image: url(./images/health/full.png);
   background-position: center;
   background-repeat: no-repeat;
@@ -87,7 +96,21 @@ body {
   transition: transform 0.3s, filter 0.3s;
 }
 
+/* Empty heart */
+.hEmpty {
+  width: 20vw;
+  height: 20vw;
+  max-width: 100px;
+  max-height: 100px;
+  background-image: url(./images/health/dead.png);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  animation: shake-grow 1.5s infinite;
+  transition: transform 0.3s, filter 0.3s;
+}
 
+/* Heart animations */
 @keyframes slow-heartbeat {
   0%, 100% {
     transform: scale(1);
@@ -97,60 +120,94 @@ body {
   }
 }
 
-.hEmpty {
-  width: 300px;
-  height: 300px;
-  background-image: url(./images/health/dead.png);
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  animation: shake-grow 1.5s infinite;
-  transition: transform 0.3s, filter 0.3s;
+@keyframes shake-grow {
+  0% {
+    transform: scale(1.05) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.1) rotate(2deg);
+  }
+  50% {
+    transform: scale(1.15) rotate(0deg);
+  }
+  75% {
+    transform: scale(1.1) rotate(-2deg);
+  }
+  100% {
+    transform: scale(1.05) rotate(0deg);
+  }
 }
 
-
-
+/* Letter buttons container */
 .letterScreen {
-  width: 70vw;
-  height: 30vh;
+  width: 90vw;
+  height: auto;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 40px;
+  gap: 10px;
   flex-wrap: wrap;
   padding: 10px;
 }
 
+/* Individual letter button */
 .letterBtn {
   background-color: white;
   border-radius: 20px;
   border: 4px solid grey;
-  width: 60px;
-  height: 60px;
+  width: 12vw;
+  height: 12vw;
+  max-width: 60px;
+  max-height: 60px;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 50px;
+  font-size: 6vw;
   box-shadow: 0px 8px #444;
   cursor: pointer;
   transition: all 0.2s ease;
   user-select: none;
 }
+
 .letterBtn:hover {
   background-color: #f0f0f0;
   transform: translateY(-2px);
 }
+
 .letterBtn.pressed {
   transform: translateY(10px);
   box-shadow: none;
   background-color: #2f2f2f;
   color: white;
 }
-.result{
-  width: 80vw;
-  height: 80vh;
-  font-size: 100px;
-  
+
+/* Result overlay */
+.result {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 90vw;
+  height: auto;
+  font-size: 6vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.98);
+  border: 6px solid #333;
+  border-radius: 20px;
+  padding: 20px;
+  z-index: 9999;
 }
 
-
+/* Blood splash effect */
+.splashEffect {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9998;
+  pointer-events: none;
+}
