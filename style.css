@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap');
+
+body {
+  margin: 0;
+  background-color: #f4f4f4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: "Pixelify Sans", sans-serif;
+  font-optical-sizing: auto;
+  color: #333;
+}
+
+.screen {
+  background-color: #fff;
+  border: 5px solid #999;
+  border-radius: 25px;
+  width: 90vw;
+  height: 60vh;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.gallows{
+  background-image: url(./images/other/gallows.png);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  width: 500px;
+  height: 500px;
+
+
+}
+.man{
+  background-image: url(./images/man/man.png);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  width: 500px;
+  height: 500px;
+
+}
+
+.deadman{
+  background-image: url(./images/man/deadman.png);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  width: 500px;
+  height: 500px;
+
+}
+.word{
+
+  width: 100%;
+  height: 100px;
+  font-size: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+
+
+}
+.healthBar {
+  width: 90vw;
+  height: 10vh;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  padding-top: 10px;
+}
+
+.hFull {
+  width: 300px;
+  height: 300px;
+  background-image: url(./images/health/full.png);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  animation: slow-heartbeat 1.5s ease-in-out infinite;
+  transition: transform 0.3s, filter 0.3s;
+}
+
+
+@keyframes slow-heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+.hEmpty {
+  width: 300px;
+  height: 300px;
+  background-image: url(./images/health/dead.png);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  animation: shake-grow 1.5s infinite;
+  transition: transform 0.3s, filter 0.3s;
+}
+
+
+
+.letterScreen {
+  width: 70vw;
+  height: 30vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  padding: 10px;
+}
+
+.letterBtn {
+  background-color: white;
+  border-radius: 20px;
+  border: 4px solid grey;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 50px;
+  box-shadow: 0px 8px #444;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+.letterBtn:hover {
+  background-color: #f0f0f0;
+  transform: translateY(-2px);
+}
+.letterBtn.pressed {
+  transform: translateY(10px);
+  box-shadow: none;
+  background-color: #2f2f2f;
+  color: white;
+}
+.result{
+  width: 80vw;
+  height: 80vh;
+  font-size: 100px;
+  
+}
+
+
